@@ -33,7 +33,7 @@ export default [
   {
     // ...
     // Add the following settings.
-    files: ["**/*.json", "**/*.json5"], // Specify the extension or pattern you want to parse as JSON.
+    files: ["**/*.json", "**/*.jsonc", "**/*.json5"],
     languageOptions: {
       parser: jsoncParser, // Set this parser.
     }
@@ -51,7 +51,7 @@ In your ESLint configuration file, set the `overrides` > `parser` property:
   // Add the following settings.
   "overrides": [
     {
-      "files": ["*.json", "*.json5"], // Specify the extension or pattern you want to parse as JSON.
+      "files": ["*.json", "*.jsonc", "*.json5"],
       "parser": "jsonc-eslint-parser", // Set this parser.
     },
   ],
