@@ -105,14 +105,6 @@ describe("Check that parsing error is correct for JSON5.", () => {
       char: "a",
     },
     {
-      code: '{a\\u0031:"foo"}',
-      message: "Unexpected escape sequence.",
-      lineNumber: 1,
-      column: 2,
-      index: 1,
-      char: "a",
-    },
-    {
       code: "0b1",
       message: "Unexpected binary numeric literal.",
       lineNumber: 1,

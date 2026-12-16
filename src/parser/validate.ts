@@ -62,6 +62,7 @@ export function validateNode(
   node: Node,
   tokens: TokenStore,
   ctx: JSONSyntaxContext,
+  code: string,
 ): void {
   if (node.type === "ObjectExpression") {
     validateObjectExpressionNode(node, tokens, ctx);
@@ -84,7 +85,7 @@ export function validateNode(
     return;
   }
   if (node.type === "Identifier") {
-    validateIdentifierNode(node, tokens, ctx);
+    validateIdentifierNode(node, tokens, ctx, code);
     return;
   }
   if (node.type === "TemplateLiteral") {
@@ -398,6 +399,7 @@ function validateIdentifierNode(
   node: Identifier,
   tokens: TokenStore,
   ctx: JSONSyntaxContext,
+  code: string,
 ): void {
   /* istanbul ignore next */
   if (node.type !== "Identifier") {
@@ -406,6 +408,14 @@ function validateIdentifierNode(
 
   if (!ctx.escapeSequenceInIdentifier) {
     if (node.name.length < node.range![1] - node.range![0]) {
+      throw throwUnexpectedError("escape sequence", node);
+    }
+  } else if (!ctx.unicodeCodepointEscapes) {
+    // Only the `\uXXXX` form is an IdentifierName escape in ES5.1 (and JSON5).
+    if (
+      node.name.length < node.range![1] - node.range![0] &&
+      hasUnicodeCodepointEscapes(code.slice(...node.range!))
+    ) {
       throw throwUnexpectedError("escape sequence", node);
     }
   }
