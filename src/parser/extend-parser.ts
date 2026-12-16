@@ -144,8 +144,8 @@ export function getParser(): typeof Parser {
     }
 
     private [PRIVATE_PROCESS_NODE](node: Node) {
-      const { tokenStore, ctx, nodes } = this[PRIVATE];
-      validateNode(node as ESTreeNode, tokenStore, ctx);
+      const { tokenStore, ctx, nodes, code } = this[PRIVATE];
+      validateNode(node as ESTreeNode, tokenStore, ctx, code);
       nodes.push(node);
       return node;
     }

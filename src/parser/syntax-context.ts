@@ -116,7 +116,7 @@ export function getJSONSyntaxContext(str?: string | null): JSONSyntaxContext {
       templateLiterals: false,
       bigintLiterals: false,
       unicodeCodepointEscapes: false,
-      escapeSequenceInIdentifier: false,
+      escapeSequenceInIdentifier: true,
       parentheses: false,
       staticExpressions: false,
     };
