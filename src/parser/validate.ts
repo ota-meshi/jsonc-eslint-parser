@@ -27,6 +27,9 @@ import type { JSONSyntaxContext } from "./syntax-context.ts";
 
 const lineContinuationPattern =
   /(?<!\\)(?:\\\\)*\\(?:\r\n|[\n\r\u2028\u2029])/u;
+const invalidJsonEscapePattern = /(?<!\\)(?:\\\\)*\\[^"/\\bfnrtu]/u;
+// eslint-disable-next-line no-control-regex -- JSON strings cannot contain raw control characters
+const controlCharacterPattern = /[\u0000-\u001f]/u;
 const octalNumericLiteralPattern = /^0o/iu;
 const legacyOctalNumericLiteralPattern = /^0\d/u;
 const binaryNumericLiteralPattern = /^0b/iu;
@@ -326,7 +329,8 @@ function validateLiteral(node: Literal, ctx: JSONSyntaxContext) {
   if (
     (!ctx.multilineStrings ||
       !ctx.singleQuotes ||
-      !ctx.unicodeCodepointEscapes) &&
+      !ctx.unicodeCodepointEscapes ||
+      !ctx.invalidJsonStrings) &&
     typeof value === "string"
   ) {
     if (!ctx.singleQuotes) {
@@ -342,6 +346,14 @@ function validateLiteral(node: Literal, ctx: JSONSyntaxContext) {
     if (!ctx.unicodeCodepointEscapes) {
       if (hasUnicodeCodepointEscapes(node.raw!)) {
         throw throwUnexpectedError("unicode codepoint escape", node);
+      }
+    }
+    if (!ctx.invalidJsonStrings) {
+      if (invalidJsonEscapePattern.test(node.raw!)) {
+        throw throwUnexpectedError("escape sequence", node);
+      }
+      if (controlCharacterPattern.test(node.raw!)) {
+        throw throwUnexpectedError("control character", node);
       }
     }
   }
