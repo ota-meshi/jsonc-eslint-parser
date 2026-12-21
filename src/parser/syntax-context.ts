@@ -14,6 +14,7 @@ export type JSONSyntaxContext = {
   invalidJsonNumbers: boolean;
   // statics
   multilineStrings: boolean;
+  invalidJsonStrings: boolean;
   unquoteProperties: boolean;
   singleQuotes: boolean;
   numberProperties: boolean;
@@ -49,6 +50,7 @@ export function getJSONSyntaxContext(str?: string | null): JSONSyntaxContext {
       legacyOctalNumericLiterals: false,
       invalidJsonNumbers: false,
       multilineStrings: false,
+      invalidJsonStrings: false,
       unquoteProperties: false,
       singleQuotes: false,
       numberProperties: false,
@@ -78,6 +80,7 @@ export function getJSONSyntaxContext(str?: string | null): JSONSyntaxContext {
       legacyOctalNumericLiterals: false,
       invalidJsonNumbers: false,
       multilineStrings: false,
+      invalidJsonStrings: false,
       unquoteProperties: false,
       singleQuotes: false,
       numberProperties: false,
@@ -107,6 +110,7 @@ export function getJSONSyntaxContext(str?: string | null): JSONSyntaxContext {
       legacyOctalNumericLiterals: false,
       invalidJsonNumbers: true,
       multilineStrings: true,
+      invalidJsonStrings: true,
       unquoteProperties: true,
       singleQuotes: true,
       numberProperties: false,
@@ -135,6 +139,7 @@ export function getJSONSyntaxContext(str?: string | null): JSONSyntaxContext {
     legacyOctalNumericLiterals: true,
     invalidJsonNumbers: true,
     multilineStrings: true,
+    invalidJsonStrings: true,
     unquoteProperties: true,
     singleQuotes: true,
     numberProperties: true,

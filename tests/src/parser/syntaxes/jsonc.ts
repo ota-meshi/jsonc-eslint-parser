@@ -168,6 +168,30 @@ describe("Check that parsing error is correct for JSONC.", () => {
       index: 0,
       char: '"',
     },
+    {
+      code: '"\\x61"',
+      message: "Unexpected escape sequence.",
+      lineNumber: 1,
+      column: 1,
+      index: 0,
+      char: '"',
+    },
+    {
+      code: '{"\\x61":1}',
+      message: "Unexpected escape sequence.",
+      lineNumber: 1,
+      column: 2,
+      index: 1,
+      char: '"',
+    },
+    {
+      code: '["\u0001"]',
+      message: "Unexpected control character.",
+      lineNumber: 1,
+      column: 2,
+      index: 1,
+      char: '"',
+    },
   ]) {
     it(`JSONC parseForESLint error on ${JSON.stringify(code)}`, () => {
       const e = getParseError(code);
@@ -186,7 +210,12 @@ describe("Check that parsing error is correct for JSONC.", () => {
 });
 
 describe("Check that parsing is correct for JSONC.", () => {
-  for (const code of ['"a\u2028b"', '["a\u2029b"]', '"a\\\\\u2028b"']) {
+  for (const code of [
+    '"a\u2028b"',
+    '["a\u2029b"]',
+    '"a\\\\\u2028b"',
+    '{"\\\\x61": "\\/\\u0061"}',
+  ]) {
     it(`JSONC parseForESLint on ${JSON.stringify(code)}`, () => {
       parseForESLint(code, {
         jsonSyntax: "jsonc",
