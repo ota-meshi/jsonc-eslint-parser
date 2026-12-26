@@ -95,7 +95,17 @@ const resolver: { [key in JSONNode["type"]]: (node: any) => JSONValue } = {
   JSONObjectExpression(node: JSONObjectExpression) {
     const object: JSONObjectValue = {};
     for (const prop of node.properties) {
-      Object.assign(object, getStaticJSONValue(prop));
+      const entry = getStaticJSONValue(prop) as JSONObjectValue;
+      for (const key of Object.keys(entry)) {
+        // Use defineProperty so that a `__proto__` key becomes an own property
+        // (as in `JSON.parse`) instead of invoking the `__proto__` setter.
+        Object.defineProperty(object, key, {
+          value: entry[key],
+          writable: true,
+          enumerable: true,
+          configurable: true,
+        });
+      }
     }
     return object;
   },
