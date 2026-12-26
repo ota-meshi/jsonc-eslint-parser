@@ -118,6 +118,29 @@ describe("getStaticJSONValue", () => {
     });
   }
 
+  describe("`__proto__` key", () => {
+    it('{"__proto__": 1} keeps the key as an own property', () => {
+      const code = '{"__proto__": 1, "a": 2}';
+      const value: any = getStaticJSONValue(parse(code).ast as any);
+      assert.deepStrictEqual(Object.keys(value), ["__proto__", "a"]);
+      assert.strictEqual(stringify(value), stringify(JSON.parse(code)));
+    });
+    it('{"__proto__": {...}} does not change the prototype', () => {
+      const code = '{"__proto__": {"polluted": true}}';
+      const value: any = getStaticJSONValue(parse(code).ast as any);
+      assert.strictEqual(Object.getPrototypeOf(value), Object.prototype);
+      assert.strictEqual(value.polluted, undefined);
+      assert.deepStrictEqual(
+        Object.getOwnPropertyDescriptor(value, "__proto__")?.value,
+        { polluted: true },
+      );
+    });
+    it("{__proto__: 1} (identifier key)", () => {
+      const value: any = getStaticJSONValue(parse("{__proto__: 1}").ast as any);
+      assert.deepStrictEqual(Object.keys(value), ["__proto__"]);
+    });
+  });
+
   it("Error on unknown Program", () => {
     const ast = espree.parse("a + b;", {
       comment: true,
